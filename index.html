@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Virtual Painter Pro</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- TOP TOOLBAR -->
+    <header class="topbar">
+      <div class="logo-section">
+        <div class="logo-circle">🎨</div>
+        <div class="logo-text">
+          <h1>AI Virtual Painter</h1>
+          <p>Paint with gestures</p>
+        </div>
+      </div>
+
+      <div class="tools" id="toolsBar">
+        <button class="tool-btn color red active" data-color="red" title="Red"></button>
+        <button class="tool-btn color blue" data-color="blue" title="Blue"></button>
+        <button class="tool-btn color green" data-color="green" title="Green"></button>
+        <button class="tool-btn color yellow" data-color="yellow" title="Yellow"></button>
+        <button class="tool-btn eraser" id="eraserBtn" title="Eraser">Eraser</button>
+        <button class="tool-btn clear-btn" id="clearCanvas">Clear</button>
+      </div>
+    </header>
+
+    <!-- FULL SCREEN PAINTER -->
+    <main class="canvas-screen">
+      <div class="canvas-wrapper">
+        <video id="video" autoplay playsinline></video>
+
+        <!-- permanent drawing layer -->
+        <canvas id="drawCanvas"></canvas>
+
+        <!-- hand outline + cursor -->
+        <canvas id="overlayCanvas"></canvas>
+      </div>
+
+      <!-- floating info panel -->
+      <div class="floating-panel">
+        <div class="panel-card">
+          <h2>Gestures</h2>
+          <p><strong>1 finger</strong> → Draw</p>
+          <p><strong>2 fingers</strong> → Move without drawing</p>
+          <p><strong>Hover over top colors</strong> → Select color</p>
+          <p><strong>Pinch (thumb + index)</strong> → Move artwork</p>
+        </div>
+
+        <div class="panel-card">
+          <h2>Current Tool</h2>
+          <p id="currentToolText">Red Brush</p>
+          <div class="tool-preview" id="toolPreview"></div>
+        </div>
+
+        <div class="panel-card">
+          <h2>Status</h2>
+          <p id="statusText">Starting camera...</p>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Mediapipe -->
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js"></script>
+
+  <script src="script.js"></script>
+</body>
+</html>
